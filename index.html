@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Kdu0+ot9tuHjK81QUiMj+YGlkB8L7qQ9LTjWXH5FJp8=' 'sha256-CsBiHZYaNgtQgK2lSSlNxAbqsKfz/d4DnO6s5F1GQZU=' 'sha256-isLXXZLuRH7Fnj8DmyCztOZsHSg8r6WiCg3ctAFuWIE='; style-src 'unsafe-inline'; font-src data: blob:; img-src 'self' data: blob:; connect-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Конспект"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#1f4f8a"><title>Конспект</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Kdu0+ot9tuHjK81QUiMj+YGlkB8L7qQ9LTjWXH5FJp8=' 'sha256-CsBiHZYaNgtQgK2lSSlNxAbqsKfz/d4DnO6s5F1GQZU=' 'sha256-oWX9ZGHZEAxcZN3sGfjQWWE16fkuDHKzDmJUZuKCDZA='; style-src 'unsafe-inline'; font-src data: blob:; img-src 'self' data: blob:; connect-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Конспект"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#1f4f8a"><title>Конспект</title>
 <script>/* тема интерфейса: system | light | dark; хранится отдельно от настроек конспекта */
 (()=>{const K='konspekt-theme',M=['system','light','dark'],q=matchMedia('(prefers-color-scheme:dark)'),$=i=>document.getElementById(i);
 let m='system';try{const v=localStorage.getItem(K);if(M.includes(v))m=v}catch(e){}
@@ -161,10 +161,11 @@ input[type=color]{width:56px;height:42px;padding:2px;cursor:pointer}.note{margin
 
 #pdfopt label{display:flex;gap:8px;justify-content:space-between;align-items:center;margin:4px 0}#pdfprog progress{width:60%}
 #pwa{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;margin-top:12px;padding:10px 0 calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-#pwa>div{flex-basis:100%}#pwa button{flex:none;width:auto;margin-right:6px}#pwa [hidden]{display:none}
+#pwa button,#pwanote button{flex:none;width:auto;margin:0 6px 0 0}#pwa [hidden],#pwanote[hidden],#pwanote [hidden]{display:none}
+#pwanote{position:fixed;left:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:40;max-width:min(360px,calc(100vw - 24px));padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 16px #0006;font-size:13px}
 @media(max-width:1023px){.inp #go{right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom) + var(--kb,0px))}}
-#navl{padding-top:calc(66px + env(safe-area-inset-top));padding-left:calc(8px + env(safe-area-inset-left))}
-@supports(height:1dvh){dialog{max-height:94dvh}#view{max-height:calc(100dvh - 150px)}@media(min-width:1024px){aside{max-height:calc(100dvh - 16px)}canvas#cv{height:clamp(360px,calc(100dvh - 250px),695px)}}}
+@media(max-width:1023px){#navl{padding-top:calc(66px + env(safe-area-inset-top));padding-left:calc(8px + env(safe-area-inset-left))}}
+@supports(height:1dvh){dialog{max-height:94dvh}@media(min-width:1024px){aside{max-height:calc(100dvh - 16px)}canvas#cv{height:clamp(360px,calc(100dvh - 250px),695px)}}}
 </style>
 <main><nav aria-label="Разделы настроек"><button type="button" id="navt" aria-controls="navl" aria-expanded="false" aria-label="Открыть меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b id="navname"></b><button type="button" id="tosheet">К листу</button><div id="ov"></div><div id="navl"><button type="button" data-go="text" title="Текст"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M12 6v13"/></svg><span>Текст</span></button><button type="button" data-go="hand" title="Почерк"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg><span>Почерк</span></button><button type="button" data-go="styles" title="Стили"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4"/></svg><span>Стили</span></button><button type="button" data-go="paper" title="Бумага"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg><span>Бумага</span></button><button type="button" data-go="theme" title="Тема"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M12 4v16"/></svg><span>Тема</span></button></div></nav><section>
 <div class="top"><h3>Рукописный конспект</h3></div>
@@ -1037,7 +1038,7 @@ $('pname').onkeydown=e=>{if(e.key=='Enter')savePreset()};
 for(const t of ['input','change'])document.addEventListener(t,pstate);
 $('dlg').addEventListener('close',pstate);
 
-</script><script>const BUILD='2ddf8703af';
+</script><script>const BUILD='9ef5b14027';
 (()=>{
 const el=(t,txt,fn)=>{const e=document.createElement(t);if(txt)e.textContent=txt;if(fn){e.type='button';e.onclick=fn}return e};
 const box=el('footer'),st=el('span'),ver=el('span','Версия '+BUILD),note=el('div'),msg=el('span');
@@ -1056,7 +1057,7 @@ const inst=el('button','Установить',async()=>{if(prompt_){prompt_.prom
  else msg.textContent='В Safari нажмите «Поделиться», затем «На экран Домой». У приложения отдельное хранилище: стили из вкладки перенесите экспортом настроек.',note.hidden=false,upd.hidden=true});
 inst.hidden=!ios||standalone;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e;inst.hidden=false});
-box.append(st,ver,el('button','Проверить обновления',check),inst,note);(document.querySelector('.gw')?.parentElement||document.body).append(box);
+box.append(st,ver,el('button','Проверить обновления',check),inst);note.id='pwanote';(document.querySelector('aside')||document.body).append(box);document.body.append(note);
 if(!('serviceWorker' in navigator)){st.textContent='Офлайн-режим в этом браузере недоступен';return}
 const sw=navigator.serviceWorker;
 const ask=()=>sw.controller&&sw.controller.postMessage('CHECK');
