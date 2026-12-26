@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Kdu0+ot9tuHjK81QUiMj+YGlkB8L7qQ9LTjWXH5FJp8=' 'sha256-CsBiHZYaNgtQgK2lSSlNxAbqsKfz/d4DnO6s5F1GQZU=' 'sha256-Fxak2QQN/Y98mkaz6QX97X/wWIiwMc3qk454MBJBIxA='; style-src 'unsafe-inline'; font-src data: blob:; img-src 'self' data: blob:; connect-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Конспект"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#1f4f8a"><title>Конспект</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Kdu0+ot9tuHjK81QUiMj+YGlkB8L7qQ9LTjWXH5FJp8=' 'sha256-CsBiHZYaNgtQgK2lSSlNxAbqsKfz/d4DnO6s5F1GQZU=' 'sha256-isLXXZLuRH7Fnj8DmyCztOZsHSg8r6WiCg3ctAFuWIE='; style-src 'unsafe-inline'; font-src data: blob:; img-src 'self' data: blob:; connect-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Конспект"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#1f4f8a"><title>Конспект</title>
 <script>/* тема интерфейса: system | light | dark; хранится отдельно от настроек конспекта */
 (()=>{const K='konspekt-theme',M=['system','light','dark'],q=matchMedia('(prefers-color-scheme:dark)'),$=i=>document.getElementById(i);
 let m='system';try{const v=localStorage.getItem(K);if(M.includes(v))m=v}catch(e){}
@@ -160,7 +160,7 @@ html{scroll-padding-top:64px}.inp #go.up{top:66px}aside{scroll-margin-top:64px}}
 input[type=color]{width:56px;height:42px;padding:2px;cursor:pointer}.note{margin:4px 0;font-size:12px;color:var(--accent)}
 
 #pdfopt label{display:flex;gap:8px;justify-content:space-between;align-items:center;margin:4px 0}#pdfprog progress{width:60%}
-#pwa{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#pwa{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;margin-top:12px;padding:10px 0 calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 #pwa>div{flex-basis:100%}#pwa button{flex:none;width:auto;margin-right:6px}#pwa [hidden]{display:none}
 @media(max-width:1023px){.inp #go{right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom) + var(--kb,0px))}}
 #navl{padding-top:calc(66px + env(safe-area-inset-top));padding-left:calc(8px + env(safe-area-inset-left))}
@@ -1037,7 +1037,7 @@ $('pname').onkeydown=e=>{if(e.key=='Enter')savePreset()};
 for(const t of ['input','change'])document.addEventListener(t,pstate);
 $('dlg').addEventListener('close',pstate);
 
-</script><script>const BUILD='544a52fe28';
+</script><script>const BUILD='2ddf8703af';
 (()=>{
 const el=(t,txt,fn)=>{const e=document.createElement(t);if(txt)e.textContent=txt;if(fn){e.type='button';e.onclick=fn}return e};
 const box=el('footer'),st=el('span'),ver=el('span','Версия '+BUILD),note=el('div'),msg=el('span');
@@ -1056,7 +1056,7 @@ const inst=el('button','Установить',async()=>{if(prompt_){prompt_.prom
  else msg.textContent='В Safari нажмите «Поделиться», затем «На экран Домой». У приложения отдельное хранилище: стили из вкладки перенесите экспортом настроек.',note.hidden=false,upd.hidden=true});
 inst.hidden=!ios||standalone;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e;inst.hidden=false});
-box.append(st,ver,el('button','Проверить обновления',check),inst,note);document.body.append(box);
+box.append(st,ver,el('button','Проверить обновления',check),inst,note);(document.querySelector('.gw')?.parentElement||document.body).append(box);
 if(!('serviceWorker' in navigator)){st.textContent='Офлайн-режим в этом браузере недоступен';return}
 const sw=navigator.serviceWorker;
 const ask=()=>sw.controller&&sw.controller.postMessage('CHECK');
